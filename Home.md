@@ -1,1 +1,1 @@
-[Mini Reference](miniref).
+[Mini Reference](Mini-Reference).
