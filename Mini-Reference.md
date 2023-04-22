@@ -8,7 +8,7 @@
     <td>
         <pre><code>to_assign <=
     expr_1 when bool_expr_1
-    expr_2 when bool_expr_2
+    else expr_2 when bool_expr_2
     else expr_else;</code></pre>
     </td>
     <td>
