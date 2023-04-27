@@ -1,3 +1,7 @@
+## Combinatorial vs. Sequential Statements
+
+
+### VHDL
 <table>
 <tr>
     <th>Statement</th> <th>Combinatorial</th> <th>Sequential</th>
@@ -39,6 +43,49 @@ end if;</code></pre>
     when others =>
         null;
 end case;</code></pre>
+    </td>
+</tr>
+</table>
+
+
+### SV
+<table>
+<tr>
+    <th>Statement</th> <th>Combinatorial</th> <th>Sequential</th>
+</tr>
+
+<tr>
+    <td>If</td>
+    <td>
+        <pre><code>assign to_assign =
+    bool_expr_1 ? expr_1 :
+    bool_expr_2 ? expr_2 :
+    expr_else;</code></pre>
+    </td>
+    <td>
+        <pre><code>if(bool_expr_1)
+    to_assign <= expr_1;
+else if(bool_expr_2)
+    to_assign <= expr_2;
+else
+    to_assign <= expr_else;
+</code></pre>
+    </td>
+</tr>
+
+<tr>
+    <td>Switch</td>
+    <td>
+    </td>
+    <td>
+        <pre><code>case(to_switch)
+    case_1:
+        to_assign <= assign_expr_1;
+    case_2, case_3:
+        to_assign <= assign_expr_2;
+    default:
+        ;
+endcase</code></pre>
     </td>
 </tr>
 </table>
