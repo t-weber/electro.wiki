@@ -89,3 +89,47 @@ endcase</code></pre>
     </td>
 </tr>
 </table>
+
+
+
+## Generate Statements
+
+<table>
+<tr>
+    <th>Type</th> <th>VHDL</th> <th>SV</th>
+</tr>
+
+<tr>
+    <td>If</td>
+    <td>
+        <pre><code>gen_if : if PARAM='1' generate
+end generate;
+&nbsp;
+gen_else : if PARAM='0' generate
+end generate;</code></pre>
+    </td>
+    <td>
+        <pre><code>generate
+    if(PARAM) begin
+    end
+    else begin
+    end
+endgenerate</code></pre>
+    </td>
+</tr>
+
+<tr>
+    <td>For</td>
+    <td>
+        <pre><code>gen_label : for idx in 0 to N-1 generate
+end generate;</code></pre>
+    </td>
+    <td>
+        <pre><code>genvar idx;
+generate
+    for(idx=1; idx&lt;N; ++idx) begin : gen_label
+    end
+endgenerate</code></pre>
+    </td>
+</tr>
+</table>
