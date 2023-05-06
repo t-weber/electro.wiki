@@ -1,1 +1,1 @@
-[VHDL vs SV](VHDL-vs-SV).
+* [VHDL vs SV](VHDL-vs-SV)
