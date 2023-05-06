@@ -1,1 +1,1 @@
-[Mini Reference](Mini-Reference).
+[VHDL vs SV](VHDL-vs-SV).
