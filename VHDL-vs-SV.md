@@ -11,7 +11,7 @@
 </tr>
 
 <tr>
-    <td>If</td>
+    <td>Conditional</td>
     <td>
         <pre><code>to_assign <=
     expr_1 when bool_expr_1
@@ -48,6 +48,16 @@ end if;</code></pre>
 end case;</code></pre>
     </td>
 </tr>
+
+<tr>
+    <td>Loop</td>
+    <td> </td>
+    <td>
+        <pre><code>for idx in 0 to N loop
+    -- ...
+end loop;</code></pre>
+    </td>
+</tr>
 </table>
 
 
@@ -58,7 +68,7 @@ end case;</code></pre>
 </tr>
 
 <tr>
-    <td>If</td>
+    <td>Conditional</td>
     <td>
         <pre><code>assign to_assign =
     bool_expr_1 ? expr_1 :
@@ -78,8 +88,7 @@ else
 
 <tr>
     <td>Switch</td>
-    <td>
-    </td>
+    <td> </td>
     <td>
         <pre><code>case(to_switch)
     case_1:
@@ -89,6 +98,18 @@ else
     default:
         ;
 endcase</code></pre>
+    </td>
+</tr>
+
+<tr>
+    <td>Loop</td>
+    <td> </td>
+    <td>
+        <pre><code>for(logic [BITS : 0] idx=0; idx<2**BITS; ++idx)
+begin
+    // ...
+end
+</code></pre>
     </td>
 </tr>
 </table>
@@ -105,17 +126,23 @@ endcase</code></pre>
 <tr>
     <td>If</td>
     <td>
-        <pre><code>gen_if : if PARAM='1' generate
+        <pre><code>gen_if : if PARAM='1'
+generate
+    -- ...
 end generate;
 &nbsp;
-gen_else : if PARAM='0' generate
+gen_else : if PARAM='0'
+generate
+    -- ...
 end generate;</code></pre>
     </td>
     <td>
         <pre><code>generate
     if(PARAM) begin
+        // ...
     end
     else begin
+        // ...
     end
 endgenerate</code></pre>
     </td>
@@ -124,13 +151,17 @@ endgenerate</code></pre>
 <tr>
     <td>For</td>
     <td>
-        <pre><code>gen_label : for idx in 0 to N-1 generate
+        <pre><code>gen_label : for idx in 0 to N-1
+generate
+    -- ...
 end generate;</code></pre>
     </td>
     <td>
         <pre><code>genvar idx;
 generate
-    for(idx=1; idx&lt;N; ++idx) begin : gen_label
+    for(idx=1; idx&lt;N; ++idx)
+    begin : gen_label
+        // ...
     end
 endgenerate</code></pre>
     </td>
