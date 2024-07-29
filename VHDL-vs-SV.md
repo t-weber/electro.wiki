@@ -178,7 +178,7 @@ endgenerate</code></pre>
 </tr>
 
 <tr>
-    <td>print</td>
+    <td>Print</td>
     <td>
         <pre><code>report lf &
     "clk = " & std_logic'image(theclk) &
