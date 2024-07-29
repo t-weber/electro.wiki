@@ -167,3 +167,32 @@ endgenerate</code></pre>
     </td>
 </tr>
 </table>
+
+
+
+## Non-Synthesisable Statements
+
+<table>
+<tr>
+    <th>Type</th> <th>VHDL</th> <th>SV</th>
+</tr>
+
+<tr>
+    <td>print</td>
+    <td>
+        <pre><code>report lf &
+    "clk = " & std_logic'image(theclk) &
+    ", state = " & t_state'image(state) &
+    ", addr = 0x" & to_hstring(addr) &
+    ", data = 0x" & to_hstring(data) &
+    " = 0b" & to_string(data);</code></pre>
+    </td>
+    <td>
+        <pre><code>$display("clk = %b, ", theclk, 
+    "state = %s, ", state.name(),
+    "addr = 0x%h, ", addr,
+    "data = 0x%h = 0b%b", data, data);</code></pre>
+    </td>
+</tr>
+
+</table>
