@@ -1,13 +1,13 @@
 [⇱ Home](Home)
 
 
-## Combinatorial vs. Sequential Statements
+## Combinational vs. Sequential Statements
 
 
 ### VHDL
 <table>
 <tr>
-    <th>Statement</th> <th>Combinatorial</th> <th>Sequential</th>
+    <th>Statement</th> <th>Combinational</th> <th>Sequential</th>
 </tr>
 
 <tr>
@@ -64,7 +64,7 @@ end loop;</code></pre>
 ### SV
 <table>
 <tr>
-    <th>Statement</th> <th>Combinatorial</th> <th>Sequential</th>
+    <th>Statement</th> <th>Combinational</th> <th>Sequential</th>
 </tr>
 
 <tr>
@@ -105,7 +105,7 @@ endcase</code></pre>
     <td>Loop</td>
     <td> </td>
     <td>
-        <pre><code>for(logic [BITS : 0] idx=0; idx<2**BITS; ++idx)
+        <pre><code>for(logic [BITS : 0] idx = 0; idx < 2**BITS; ++idx)
 begin
     // ...
 end
@@ -126,12 +126,12 @@ end
 <tr>
     <td>If</td>
     <td>
-        <pre><code>gen_if : if PARAM='1'
+        <pre><code>gen_if : if PARAM = '1'
 generate
     -- ...
 end generate;
 &nbsp;
-gen_else : if PARAM='0'
+gen_else : if PARAM = '0'
 generate
     -- ...
 end generate;</code></pre>
@@ -151,7 +151,7 @@ endgenerate</code></pre>
 <tr>
     <td>For</td>
     <td>
-        <pre><code>gen_label : for idx in 0 to N-1
+        <pre><code>gen_label : for idx in 0 to N - 1
 generate
     -- ...
 end generate;</code></pre>
@@ -159,13 +159,37 @@ end generate;</code></pre>
     <td>
         <pre><code>genvar idx;
 generate
-    for(idx=1; idx&lt;N; ++idx)
+    for(idx = 1; idx &lt; N; ++idx)
     begin : gen_label
         // ...
     end
 endgenerate</code></pre>
     </td>
 </tr>
+
+<tr>
+    <td>Switch</td>
+    <td>
+        <pre><code>gen_label : case PARAM
+generate
+    when "00" => sig <= '0';
+    when "01" => sig <= '1';
+    -- ...
+    when others => sig <= '-';
+end generate;</code></pre>
+    </td>
+    <td>
+        <pre><code>generate
+    case(PARAM)
+        0: assign sig = 1'b0;
+        1: assign sig = 1'b1;
+        // ...
+        default: assign sig = 1'bx;
+    endcase
+endgenerate</code></pre>
+    </td>
+</tr>
+
 </table>
 
 
