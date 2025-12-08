@@ -124,7 +124,7 @@ end
 </tr>
 
 <tr>
-    <td>If</td>
+    <td>Conditional</td>
     <td>
         <pre><code>gen_if : if PARAM = '1'
 generate
@@ -149,7 +149,7 @@ endgenerate</code></pre>
 </tr>
 
 <tr>
-    <td>For</td>
+    <td>Loop</td>
     <td>
         <pre><code>gen_label : for idx in 0 to N - 1
 generate
@@ -216,6 +216,18 @@ endgenerate</code></pre>
     "state = %s, ", state.name(),
     "addr = 0x%h, ", addr,
     "data = 0x%h = 0b%b", data, data);</code></pre>
+    </td>
+</tr>
+
+<tr>
+    <td>Assert</td>
+    <td>
+        <pre><code>assert val1 = val2
+    report "Invalid value." severity error;</code></pre>
+    </td>
+    <td>
+        <pre><code>assert(val1 == val2)
+    else $error("Invalid value.");</code></pre>
     </td>
 </tr>
 
